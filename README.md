@@ -98,7 +98,7 @@ git mv permanent/data-pipeline.md permanent/my-real-project.md
 
 # 7. Initialise your project's graph
 cd ~/code/my-real-project
-graphify . --obsidian --obsidian-dir ~/vault/graphify/my-real-project
+graphify extract . --out ~/vault/graphify/my-real-project
 
 # 8. Install the post-commit hook in your project (incremental rebuilds + label carry-forward)
 cp ~/vault/scripts/post-commit-graphify .git/hooks/post-commit
@@ -324,7 +324,7 @@ Cluster heuristic for chunked chat exports: files ~33 KB are export-cap chunks; 
 
 ### Seed the graph
 
-Run once per project: `graphify . --obsidian --obsidian-dir ~/vault/graphify/<project>`. Produces `graphify-out/{graph.json, graph.html, GRAPH_REPORT.md, wiki/, cache/}` and a per-node mirror in the vault.
+Run once per project: `graphify extract . --out ~/vault/graphify/<project>`. Produces `graphify-out/{graph.json, graph.html, GRAPH_REPORT.md, wiki/, cache/}` and a per-node mirror in the vault.
 
 ### 3-layer query rule
 
@@ -332,7 +332,7 @@ Graph first → vault notes second → raw code last. Never edit `graphify-out/`
 
 ### Rebuild policy
 
-`graphify . --update` re-processes only modified files. The post-commit hook handles incremental rebuilds automatically (see below).
+`graphify update .` re-processes only modified files. The post-commit hook handles incremental rebuilds automatically (see below).
 
 ### R + Stan parser patches
 
@@ -437,7 +437,7 @@ A typical week then layers on:
    - 3-layer query rule (already templated)
    - Anti-patterns specific to your codebase
    - Pointers to its first technical / decision notes (you'll write these as you go)
-4. Run `graphify . --obsidian --obsidian-dir ~/vault/graphify/<your-project>` once to seed the graph.
+4. Run `graphify extract . --out ~/vault/graphify/<your-project>` once to seed the graph.
 5. If R/Stan: run `workflow/graphify-patches/apply.sh` once.
 6. Set up the post-commit hook in your project (template at `workflow/graphify-community-labeling.md`).
 7. First `/save` will create your first session log. From there it grows.
